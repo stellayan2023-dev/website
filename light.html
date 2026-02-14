@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Light Mode</title>
+
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600&family=Playfair+Display:wght@500;700&display=swap');
+
+      body {
+        margin: 0;
+        padding-top: 20px;
+        padding-bottom: 20px;
+        font-family: 'Nunito', sans-serif;
+        text-align: center;
+
+        background: linear-gradient(#fff7e6, #ffe6f2, #e6f7ff, #f9f9f9);
+        background-size: 400% 400%;
+
+        opacity: 0;
+        animation: fadeIn 5s forwards;
+      }
+
+      @keyframes fadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+      }
+
+      .top-bar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 55px;
+        display: flex;
+        justify-content: flex-end;
+        padding-right: 25px;
+        z-index: 999;
+        background: rgba(255,255,255,0.18);
+      }
+
+      .top-btn {
+        padding: 8px 18px;
+        margin-left: 12px;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+        font-size: 16px;
+        background: rgba(255,255,255,0.7);
+      }
+
+      .page-title {
+        margin-top: 40px;
+        margin-bottom: 50px;
+        font-size: 52px;
+        font-family: 'Playfair Display', serif;
+        color: #2c3e50;
+      }
+
+      .big-image {
+        width: 100%;
+        height: auto;
+      }
+
+      .card {
+        position: absolute;
+        top: 62%;
+        right: 8%;
+        /* transform: translateY(-50%); */
+        background: rgba(255,255,255,0.15);
+        padding: 30px 40px;
+        border-radius: 20px;
+        box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        max-width: 320px;
+        text-align: left;
+        backdrop-filter: blur(10px);
+        animation: floatCard 4s ease-in-out infinite;
+      }
+
+      @keyframes floatCard {
+        0% { transform: translateY(-50%); }
+        50% { transform: translateY(-51%); }
+        100% { transform: translateY(-50%); }
+      }
+
+      .title {
+        font-size: 36px;
+        margin-bottom: 15px;
+        font-family: 'Playfair Display', serif;
+        color: #2c3e50;
+      }
+
+      .info {
+        font-size: 18px;
+        line-height: 1.8;
+        word-break: break-word;
+      }
+
+      .social-icons {
+        margin-top: 15px;
+        display: flex;
+        gap: 12px;
+      }
+
+      .social-icons img {
+        width: 28px;
+        height: 28px;
+        opacity: 0.7;
+      }
+
+      .social-icons img:hover {
+        opacity: 1;
+      }
+
+      .interest-bar {
+        margin-top: 60px;
+        display: flex;
+        justify-content: center;
+        gap: 30px;
+        font-size: 24px;
+      }
+
+      .tab {
+        cursor: pointer;
+        padding-bottom: 6px;
+        opacity: 0.6;
+      }
+
+      .tab:hover {
+        opacity: 1;
+      }
+
+      .tab.active {
+        opacity: 1;
+        border-bottom: 2px solid #333;
+      }
+
+      .interest-divider {
+        width: 90%;
+        height: 2px;
+        background: rgba(0,0,0,0.35);
+        margin: 30px auto 40px auto;
+      }
+
+      .interest-content {
+        margin: 30px auto 0 auto;
+        font-size: 20px;
+        width: 70%;
+        max-width: 800px;
+        text-align: center;
+      }
+
+      .content-section {
+        display: none;
+        animation: fadeQuick 0.5s ease;
+      }
+
+      .content-section.active {
+        display: block;
+      }
+
+      @keyframes fadeQuick {
+        from { opacity: 0; }
+        to { opacity: 1; }
+      }
+
+      .art-flex {
+        display: flex;
+        gap: 40px;
+        margin-top: 20px;
+        align-items: flex-start;
+      }
+
+      .art-image {
+        width: 45%;
+      }
+
+      .art-text {
+        width: 55%;
+        font-size: 20px;
+        line-height: 1.8;
+        text-align: left;
+      }
+
+      .credits {
+        margin-top: 60px;
+        font-size: 14px;
+        /* opacity: 0.7; */
+        padding: 0 20px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="top-bar">
+      <button class="top-btn" onclick="window.location.href='index.html'">Back</button>
+      <button class="top-btn" onclick="window.location.href='dark.html'">Dark Mode</button>
+    </div>
+
+    <div class="page-title">Welcome to Light Mode</div>
+
+
+    <img class="big-image" src="images/big-image.jpeg" alt="Big Image">
+
+    <div class="card">
+      <div class="title">About Me</div>
+
+      <div class="info">
+        <strong>Name:</strong> Yan ZHU <br>
+        <strong>Degree:</strong> Computer Science (second year)<br>
+        <strong>Hometown:</strong> Hangzhou, China<br>
+        <strong>Course taken:</strong> COMP1511, COMP1521, COMP1531, COMP2521, COMP2041, COMP3331, COMP3311<br>
+        <strong>MBTI:</strong> ENTP
+      </div>
+
+      <div class="social-icons">
+        <a href="https://www.linkedin.com/in/yanzhuu" target="_blank">
+          <img src="images/linkedin.png" alt="LinkedIn">
+        </a>
+        <a href="https://github.com/stellayan2023-dev/" target="_blank">
+          <img src="images/github.png" alt="GitHub">
+        </a>
+        <a href="https://www.instagram.com/stellaaaaaaaaaa_yan?igsh=OGQ5ZDc2ODk2ZA==" target="_blank">
+          <img src="images/instagram.png" alt="Instagram">
+        </a>
+      </div>
+    </div>
+
+    <div class="interest-bar">
+      <div class="tab active" onclick="showContent(event,'sports')">Sports</div>
+      <div class="tab" onclick="showContent(event,'art')">Art</div>
+    </div>
+
+    <div class="interest-divider"></div>
+
+    <div class="interest-content">
+      <div id="sports" class="content-section active">
+        I do a lot of different sports, but I’m not a pro at any of them. I like playing tennis, even though I’m not very good at it yet.
+        But watching tennis matches always motivates me and gets me excited to play. I also play ping-pong in my spare time. I’m just at
+        a beginner level, but it’s fun, especially when I’m playing with friends. Swimming is another thing I enjoy, mostly breaststroke,
+        because it really helps me relax.
+      </div>
+
+      <div id="art" class="content-section">
+        <div class="art-flex">
+          <img src="images/art.jpeg" class="art-image" alt="Art">
+
+          <div class="art-text">
+            I really enjoy drawing, especially traditional Chinese gongbi painting and pencil drawing. Recently,
+            I’ve been doing more pencil drawing, mainly because gongbi painting requires a lot of tools and time.
+            Sadly, I don’t have any photos of my gongbi paintings on my phone — I could only find one pencil drawing.
+            I played the piano for many years, though I stopped a few years ago.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      function showContent(e, section) {
+        document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+        e.target.classList.add('active');
+
+        document.querySelectorAll('.content-section').forEach(s => s.classList.remove('active'));
+        document.getElementById(section).classList.add('active');
+      }
+    </script>
+
+    <div class="credits">
+      <p>
+        Background image is sourced from Xiaohongshu (RED). All rights belong to the original creators.
+        Images are used for non-commercial, personal purposes only.
+      </p>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8">
+		<title>Dark Mode</title>
+
+		<style>
+			body {
+				padding-top: 70px;
+				padding-bottom: 80px;
+				font-family: 'Nunito', sans-serif;
+				color: #eee;
+				display: flex;
+				justify-content: center;
+
+				background: linear-gradient(135deg,
+						#1a002b,
+						#002b36,
+						#2b0036,
+						#00332b,
+						#1a1a40,
+						#33001a);
+				background-size: 500% 500%;
+			}
+
+			.topbar {
+				position: fixed;
+				top: 0;
+				left: 0;
+				width: 100%;
+				height: 55px;
+				background: rgba(255, 255, 255, 0.12);
+				display: flex;
+				justify-content: flex-end;
+				align-items: center;
+				padding-right: 25px;
+				z-index: 999;
+			}
+
+			.top-btn {
+				padding: 8px 18px;
+				margin-left: 12px;
+				background: rgba(255, 255, 255, 0.18);
+				border-radius: 10px;
+				border: none;
+				color: #fff;
+				font-size: 16px;
+				cursor: pointer;
+			}
+
+			.top-btn:hover {
+				background: rgba(255, 255, 255, 0.28);
+			}
+
+			.container {
+				width: 90%;
+				text-align: center;
+			}
+
+			.page-title {
+				font-size: 42px;
+				font-weight: 800;
+				margin-bottom: 25px;
+			}
+
+			.global-line {
+				width: 100%;
+				height: 2px;
+				background: rgba(255, 255, 255, 0.35);
+				margin: 20px 0;
+			}
+
+			.board {
+				display: grid;
+				grid-template-columns: repeat(3, 1fr);
+				gap: 30px;
+			}
+
+			.card {
+				background: rgba(255, 255, 255, 0.06);
+				border-radius: 18px;
+				padding: 20px;
+				cursor: pointer;
+
+				opacity: 0;
+				animation: fadeIn 1.5s ease forwards;
+			}
+
+			.card-title {
+				font-size: 22px;
+				font-weight: 700;
+			}
+
+			.divider {
+				height: 1px;
+				background: rgba(255, 255, 255, 0.25);
+				margin: 10px 0;
+			}
+
+			.card-text {
+				font-size: 17px;
+				line-height: 1.6;
+				margin: 10px 0;
+				display: none;
+			}
+
+			.card img {
+				width: 100%;
+				height: 100%;
+				object-fit: cover;
+				border-radius: 12px;
+			}
+
+			.big img {
+				height: 780px;
+			}
+
+			.right img {
+				height: 350px;
+			}
+
+			.middle-wide img {
+				height: 200px;
+			}
+
+			.bottom img {
+				height: 250px;
+			}
+
+			.right3 img {
+				height: 550px;
+			}
+
+			.big {
+				grid-column: span 2;
+				grid-row: span 2;
+				animation-delay: 0.5s;
+			}
+
+			.right1 {
+				animation-delay: 1s;
+			}
+
+			.right2 {
+				animation-delay: 1.6s;
+			}
+
+			.right3 {
+				grid-row: span 2;
+				animation-delay: 2.2s;
+			}
+
+			.middle-wide {
+				grid-column: span 2;
+				animation-delay: 2.8s;
+			}
+
+			.bottom-left {
+				animation-delay: 3.4s;
+			}
+
+			.bottom-right {
+				animation-delay: 4s;
+			}
+
+			@keyframes fadeIn {
+				from {
+					opacity: 0
+				}
+
+				to {
+					opacity: 1
+				}
+			}
+
+			/* flip card */
+			.flip-wrap {
+				perspective: 1000px;
+			}
+
+			.flip-inner {
+				position: relative;
+				width: 100%;
+				height: 250px;
+				transform-style: preserve-3d;
+				transition: transform 0.6s;
+			}
+
+			.bottom-right.is-flipped .flip-inner {
+				transform: rotateY(180deg);
+			}
+
+			.flip-front,
+			.flip-back {
+				position: absolute;
+				top: 0;
+				left: 0;
+				width: 100%;
+				height: 250px;
+				backface-visibility: hidden;
+				border-radius: 12px;
+				overflow: hidden;
+			}
+
+			.flip-back {
+				transform: rotateY(180deg);
+			}
+
+			.flip-front img,
+			.flip-back img {
+				width: 100%;
+				height: 100%;
+				object-fit: cover;
+				border-radius: 12px;
+			}
+
+			.credits {
+				margin-top: 40px;
+				font-size: 14px;
+				opacity: 0.7;
+			}
+		</style>
+	</head>
+
+	<body>
+		<div class="topbar">
+			<button class="top-btn" onclick="window.location.href='index.html'">Back</button>
+			<button class="top-btn" onclick="window.location.href='light.html'">Light Mode</button>
+		</div>
+
+		<div class="container">
+			<div class="page-title">My Dark Mode Gallery</div>
+			<div class="global-line"></div>
+
+			<div class="board">
+
+				<div class="card big" onclick="toggleText(this)">
+					<div class="card-title">Stones</div>
+					<div class="divider"></div>
+
+					<img src="images/stones.jpeg" alt="stones">
+
+					<div class="divider"></div>
+					<div class="card-text">
+						I’m a certified coloured gemstone gemologist — I can tell different coloured gemstones apart and spot
+						treatments just by examining them.
+					</div>
+				</div>
+
+				<div class="card right right1"
+					onclick="window.open('https://open.spotify.com/track/3cthRwQ2X0SNTaauD7tjn5', '_blank')">
+					<div class="card-title">Music</div>
+					<div class="divider"></div>
+
+					<img src="images/music.jpg" alt="music">
+
+					<div class="divider"></div>
+				</div>
+
+				<div class="card right right2" onclick="toggleText(this)">
+					<div class="card-title">Movie</div>
+					<div class="divider"></div>
+
+					<img src="images/movie.jpeg" alt="movie">
+
+					<div class="divider"></div>
+					<div class="card-text">
+						My favourite movie is Howl’s Moving Castle. I love every character in the film. Sophie’s bravery really stands
+						out to me, and of course Howl.
+					</div>
+				</div>
+
+				<div class="card right right3" onclick="toggleText(this)">
+					<div class="card-title">Alarm</div>
+					<div class="divider"></div>
+
+					<img src="images/alarm.png" alt="alarm">
+
+					<div class="divider"></div>
+					<div class="card-text">Uh… I think the picture above says it all.</div>
+				</div>
+
+				<div class="card middle-wide" onclick="toggleText(this)">
+					<div class="card-title">Projects</div>
+					<div class="divider"></div>
+
+					<img src="images/dark6.jpg" alt="projects">
+
+					<div class="divider"></div>
+					<div class="card-text">I literally have zero projects and I desperately need one 😭</div>
+				</div>
+
+				<div class="card bottom bottom-left" onclick="toggleText(this)">
+					<div class="card-title">Fun Fact</div>
+					<div class="divider"></div>
+
+					<img src="images/funfact.jpeg" alt="funfact">
+
+					<div class="divider"></div>
+					<div class="card-text">
+						I’ve pierced the exact same spot on my left ear six times, and somehow I still don’t have a single ear
+						piercing.
+					</div>
+				</div>
+
+				<!-- bottom-right: flip it -->
+				<div class="card bottom bottom-right" onclick="flipOnce(this)">
+					<div class="card-title">Pet</div>
+					<div class="divider"></div>
+
+					<div class="flip-wrap">
+						<div class="flip-inner">
+							<div class="flip-front">
+								<img src="images/cat.jpg" alt="cat">
+							</div>
+
+							<div class="flip-back">
+								<img src="images/cat-back.jpeg" alt="back">
+							</div>
+						</div>
+					</div>
+
+					<div class="divider"></div>
+					<div class="card-text"> This is my caaaaat, I miss him so much</div>
+				</div>
+
+			</div>
+
+			<div class="global-line"></div>
+
+			<div class="credits">
+				<p>
+					Some images are from Xiaohongshu (RED) and Pinterest. All rights belong to the original creators.
+					Images are used for non-commercial, personal purposes only.
+				</p>
+			</div>
+		</div>
+
+		<script>
+			function toggleText(card) {
+				const text = card.querySelector('.card-text');
+				if (text.style.display === "block") {
+					text.style.display = "none";
+				} else {
+					text.style.display = "block";
+				}
+			}
+
+			function flipOnce(card) {
+				const text = card.querySelector('.card-text');
+
+				if (card.classList.contains("is-flipped")) {
+					card.classList.remove("is-flipped");
+					if (text) text.style.display = "none";
+				} else {
+					card.classList.add("is-flipped");
+					if (text) text.style.display = "block";
+				}
+			}
+		</script>
+
+
+	</body>
+
+</html>
